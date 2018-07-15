@@ -11,8 +11,15 @@ this task == multi-class classification
 this task ~ high level latent -> pixel  
 
 # Network architecture
-conv CNN: 6 Deconv layer (2^6 => 64x64 image)  
+## conv CNN
+(x,y) => 6x Deconv layer => softmax  
+6 Deconv layer (2^6 => 64x64 image)  
 N<sub>c</sub>: (input) -> 64*c -> 64*c -> 64*c -> 32*c -> 32*c -> 1   (c= 1 || 2)  
+
+# hyper parameter & training
+softmax output with CE loss with Adam optimizer  
+minibatch: 16 and 32  
+learning rate: 10% drop per 200 epoch from 4 times  
 
 # Results
 surprisingly, max test accuracy is 86%!!  
